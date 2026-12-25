@@ -1,0 +1,883 @@
+/* ==========================================================================
+   CLASSE SENZA PORTA — Stile "Atelier Freinet & Tipografia Scolastica"
+   Carta quadrettata, timbri cooperativi, caratteri da tipografia e schedario
+   ========================================================================== */
+
+:root {
+  --bg-page: #f4efe6;        /* Carta avorio ruvida */
+  --bg-paper: #fdfbf7;       /* Foglio da stampa */
+  --bg-card: #ffffff;        /* Cartoncino schedario */
+  --bg-accent-soft: #eae3d2; /* Carta paglia / schedario */
+  --text-main: #1c1917;      /* Inchiostro tipografico nero */
+  --text-muted: #524d47;     /* Grigio piombo */
+  --accent-primary: #a63421; /* Rosso cinabro / timbro tipografico */
+  --accent-hover: #822616;
+  --accent-secondary: #1e4d6b;/* Blu inchiostro stilografica / timbro */
+  --accent-ochre: #b57b24;   /* Ocra / ottone caratteri mobili */
+  --border-ink: #292524;     /* Bordo netto inchiostro */
+  --border-subtle: #c8bfb0;  /* Riga leggera */
+  --grid-line: rgba(30, 77, 107, 0.08);
+  --shadow-print: 4px 4px 0px #292524;
+  --shadow-soft: 3px 3px 0px rgba(41, 37, 36, 0.22);
+  --radius-none: 2px;
+  --max-width: 960px;
+  --font-serif: "Georgia", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-mono: "Courier New", Courier, "Lucida Console", monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+}
+
+body {
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Giustificazione tipografica per tutti i testi descrittivi e narrativi */
+main p,
+.story-paper p,
+.story-callout,
+.manifesto-intro,
+.pillar-card p,
+.invite-box p,
+.page-header p,
+.tool-desc,
+.pedagogy-note,
+.article-card p,
+.author-box p,
+.compass-item p,
+.contact-card p,
+.contact-highlight {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* --- Navigazione superiore tipo testata di giornalino --- */
+.site-header {
+  border-bottom: 3px double var(--border-ink);
+  background-color: var(--bg-paper);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.95rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.52rem;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border-ink);
+  box-shadow: 2px 2px 0px var(--border-ink);
+  background: var(--bg-card);
+}
+
+.brand-link span {
+  color: var(--accent-primary);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-links a:hover {
+  border-color: var(--border-ink);
+  background-color: var(--bg-accent-soft);
+}
+
+.nav-links a.active {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--border-ink);
+  box-shadow: 2px 2px 0px var(--border-ink);
+}
+
+/* --- Contenitore principale --- */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.2rem 1.5rem 4.5rem;
+}
+
+/* --- Sezione Hero: Foglio di stamperia cooperativa --- */
+.hero {
+  background-color: var(--bg-paper);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-none);
+  padding: 2.75rem 2.5rem 2.4rem;
+  margin-bottom: 3.2rem;
+  box-shadow: var(--shadow-print);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+}
+
+.hero::after {
+  content: "OFFICINA TIPOGRAFICA • EDIZIONE APERTA";
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-bottom: 1px dashed var(--border-subtle);
+  padding-bottom: 2px;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-secondary);
+  border: 1.5px solid var(--accent-secondary);
+  background-color: rgba(30, 77, 107, 0.06);
+  padding: 0.25rem 0.65rem;
+  margin-bottom: 1rem;
+  transform: rotate(-0.8deg);
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.5vw, 3.1rem);
+  line-height: 1.12;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  margin-bottom: 1.85rem;
+  line-height: 1.62;
+}
+
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-none);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 2px solid var(--border-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4px 4px 0px var(--border-ink);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--border-ink);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: 3px 3px 0px var(--border-ink);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: 3px 3px 0px var(--border-ink);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-accent-soft);
+}
+
+.hero-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-page);
+  border: 2px solid var(--border-ink);
+  box-shadow: 3px 3px 0px var(--border-ink);
+  padding: 0.45rem;
+  overflow: hidden;
+}
+
+.hero-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hero-illustration svg {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+/* --- Sezioni editoriali --- */
+.editorial-section {
+  margin-bottom: 3.5rem;
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--border-ink);
+  padding-bottom: 0.65rem;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-primary);
+  margin-bottom: 0.25rem;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.15rem);
+  line-height: 1.22;
+  color: var(--text-main);
+}
+
+/* --- Scheda racconto "La porta rotta" --- */
+.story-paper {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-none);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-print);
+  position: relative;
+}
+
+.story-paper p {
+  margin-bottom: 1.2rem;
+}
+
+.story-paper p:last-child {
+  margin-bottom: 0;
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.3rem;
+  line-height: 0.85;
+  padding: 0.25rem 0.55rem;
+  margin-right: 0.65rem;
+  margin-top: 0.15rem;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border: 1.5px solid var(--border-ink);
+  font-weight: 700;
+}
+
+.story-callout {
+  background-color: var(--bg-accent-soft);
+  border: 1.5px dashed var(--border-ink);
+  border-left: 5px solid var(--accent-secondary);
+  padding: 1.3rem 1.55rem;
+  margin: 1.6rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+/* --- Divisore tipografico --- */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 3rem 0;
+  font-family: var(--font-mono);
+  color: var(--text-main);
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  height: 1px;
+  width: 90px;
+  border-top: 1.5px dashed var(--border-ink);
+}
+
+/* --- Griglia dei 4 pilastri del Manifesto (Cartoncini schedario) --- */
+.manifesto-intro {
+  max-width: 760px;
+  margin-bottom: 2rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-top: 6px solid var(--accent-primary);
+  border-radius: var(--radius-none);
+  padding: 1.6rem 1.7rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pillar-card:nth-child(2) {
+  border-top-color: var(--accent-secondary);
+}
+
+.pillar-card:nth-child(3) {
+  border-top-color: var(--accent-ochre);
+}
+
+.pillar-card:nth-child(4) {
+  border-top-color: var(--accent-primary);
+}
+
+.pillar-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-print);
+}
+
+.pillar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.pillar-number {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+  background-color: var(--bg-accent-soft);
+  border: 1px solid var(--border-ink);
+  padding: 0.18rem 0.55rem;
+}
+
+.pillar-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--text-main);
+}
+
+.pillar-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  line-height: 1.3;
+  margin-bottom: 0.7rem;
+  color: var(--text-main);
+}
+
+.pillar-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+/* --- Box invito alla rete (Manifesto stampato al torchio) --- */
+.invite-box {
+  background-color: var(--accent-secondary);
+  color: #fdfbf7;
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-none);
+  padding: 2.5rem 2.5rem;
+  box-shadow: var(--shadow-print);
+  position: relative;
+}
+
+.invite-box .section-label {
+  color: #f6d38b;
+  border: 1px solid rgba(246, 211, 139, 0.5);
+  padding: 0.18rem 0.55rem;
+}
+
+.invite-box h2 {
+  color: #ffffff;
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.invite-box p {
+  color: rgba(253, 251, 247, 0.94);
+  margin-bottom: 1.75rem;
+  max-width: 720px;
+}
+
+.invite-box code {
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.1rem 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.invite-box .btn-secondary {
+  background-color: var(--bg-paper);
+  color: var(--text-main);
+}
+
+.invite-box .btn-secondary:hover {
+  background-color: var(--bg-accent-soft);
+}
+
+/* ==========================================================================
+   PAGINE INTERNE (app.html, pedagogia.html, rete.html)
+   ========================================================================== */
+
+.page-header {
+  background-color: var(--bg-paper);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-none);
+  padding: 2.2rem 2.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-print);
+  position: relative;
+}
+
+.page-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.18;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 720px;
+  margin-bottom: 0;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-tag {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-ink);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-none);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px var(--border-ink);
+  transition: all 0.15s ease;
+}
+
+.filter-tag:hover {
+  background-color: var(--bg-accent-soft);
+}
+
+.filter-tag.active {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+
+.tool-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-none);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tool-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-print);
+}
+
+.tool-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid currentColor;
+}
+
+.badge-math {
+  background-color: rgba(166, 52, 33, 0.08);
+  color: var(--accent-primary);
+}
+
+.badge-lang {
+  background-color: rgba(30, 77, 107, 0.08);
+  color: var(--accent-secondary);
+}
+
+.badge-eng {
+  background-color: rgba(181, 123, 36, 0.12);
+  color: #7d5212;
+}
+
+.badge-doc {
+  background-color: var(--bg-accent-soft);
+  color: var(--text-main);
+}
+
+.tool-target {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.tool-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  line-height: 1.3;
+  margin-bottom: 0.65rem;
+  color: var(--text-main);
+}
+
+.tool-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.62;
+  margin-bottom: 1.1rem;
+}
+
+.pedagogy-note {
+  background-color: var(--bg-page);
+  border: 1px dashed var(--border-ink);
+  border-left: 4px solid var(--accent-ochre);
+  padding: 0.75rem 1rem;
+  font-size: 0.86rem;
+  color: var(--text-main);
+  margin-bottom: 1.35rem;
+}
+
+.pedagogy-note strong {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+}
+
+.tool-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1.5px solid var(--border-ink);
+}
+
+.btn-sm {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.78rem;
+}
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.status-pill.live {
+  color: #165b33;
+  background-color: rgba(22, 91, 51, 0.1);
+  border: 1px solid #165b33;
+  padding: 0.18rem 0.5rem;
+}
+
+.articles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.article-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-none);
+  padding: 1.85rem 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.article-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0.55rem 0 0.75rem;
+  color: var(--text-main);
+}
+
+.article-card p {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.authors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.author-box {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-top: 5px solid var(--accent-secondary);
+  border-radius: var(--radius-none);
+  padding: 1.2rem 1.3rem;
+  box-shadow: 3px 3px 0px rgba(41, 37, 36, 0.18);
+}
+
+.author-box h4 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-main);
+}
+
+.author-box p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+.network-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.5rem;
+}
+
+.compass-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.compass-item {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-none);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.compass-item h3 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.compass-item p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.contact-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-top: 6px solid var(--accent-primary);
+  border-radius: var(--radius-none);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-print);
+}
+
+.contact-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.contact-highlight {
+  background-color: var(--bg-accent-soft);
+  border: 1.5px dashed var(--border-ink);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  font-size: 0.94rem;
+}
+
+/* --- Footer --- */
+.site-footer {
+  border-top: 3px double var(--border-ink);
+  background-color: var(--bg-paper);
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.site-footer strong {
+  font-family: var(--font-serif);
+  color: var(--text-main);
+}
+
+.footer-sub {
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 2.4rem 1.5rem 2rem;
+    text-align: left;
+  }
+  .hero::after {
+    font-size: 0.58rem;
+  }
+  .hero-illustration {
+    order: -1;
+    max-width: 100%;
+  }
+  .pillars-grid,
+  .tools-grid,
+  .network-grid {
+    grid-template-columns: 1fr;
+  }
+  .story-paper,
+  .invite-box,
+  .page-header,
+  .article-card {
+    padding: 1.65rem 1.4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 16.5px;
+  }
+  .nav-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .brand-link {
+    font-size: 1.38rem;
+  }
+  .nav-links {
+    gap: 0.45rem;
+  }
+}

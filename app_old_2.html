@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strumenti — Classe Senza Porta</title>
+  <meta name="description" content="Micro-web app didattiche artigianali, gratuite e pronte per LIM e tablet: italiano, matematica, inglese e strumenti per docenti.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="3" width="24" height="26" rx="3" fill="#efe7d8" stroke="#22201e" stroke-width="2"/>
+          <path d="M10 29V7H22V29" stroke="#b84a27" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M14 18H26" stroke="#2d5a43" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22.5 14.5L26 18L22.5 21.5" stroke="#2d5a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Classe <span>Senza Porta</span>
+      </a>
+      <nav aria-label="Navigazione principale">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="app.html" class="active">Strumenti</a></li>
+          <li><a href="pedagogia.html">Ricerca e Tirocinio</a></li>
+          <li><a href="rete.html">Contatti e Letture</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <span class="hero-kicker">Strumenti Didattici &bull; Liberi e Leggeri</span>
+      <h1>Strumenti</h1>
+      <p>Micro-web app artigianali nate dalle esigenze reali di classe. Si aprono con un clic su qualsiasi LIM, computer o tablet, senza registrazione, senza pubblicità e senza raccogliere dati.</p>
+    </section>
+
+    <div class="filter-bar" role="group" aria-label="Filtra per ambito">
+      <button class="filter-tag active" data-filter="all">Tutti gli strumenti (2)</button>
+      <button class="filter-tag" data-filter="italiano">Grammatica &amp; Lingua (2)</button>
+    </div>
+
+    <section class="tools-grid" id="tools-container">
+      <!-- APP ATTIVA 1: L'Isola della Grammatica -->
+      <article class="tool-card" data-category="italiano">
+        <div>
+          <div class="tool-meta">
+            <span class="badge badge-lang">Grammatica &amp; Lingua</span>
+            <span class="tool-target">Classe 3ª Primaria</span>
+          </div>
+          <h3>L'Isola della Grammatica</h3>
+          <p class="tool-desc">Esplorazione interattiva delle quattro parti principali del discorso (articoli, nomi, aggettivi, verbi) con frasi da toccare alla LIM, allenamento illustrato e verifica finale.</p>
+          <div class="pedagogy-note">
+            <strong>Idea pedagogica:</strong> Accompagna i bambini nella scoperta morfologica attraverso domande-guida e codice colore, prima della classificazione astratta.
+          </div>
+        </div>
+        <div class="tool-actions">
+          <span class="status-pill live">&#9679; Pronta all'uso</span>
+          <a href="app/italiano_isola_grammatica_terza.html" class="btn btn-primary btn-sm">Apri lo strumento &rarr;</a>
+        </div>
+      </article>
+
+      <!-- APP ATTIVA 2: Il Mistero della Lettera H -->
+      <article class="tool-card" data-category="italiano">
+        <div>
+          <div class="tool-meta">
+            <span class="badge badge-lang">Ortografia &amp; Riflessione</span>
+            <span class="tool-target">Classe 3ª Primaria</span>
+          </div>
+          <h3>Il Mistero della Lettera H</h3>
+          <p class="tool-desc">Laboratorio interattivo sull'uso del verbo avere (<em>ho, hai, ha, hanno</em>) con la &ldquo;Macchina del Tempo&rdquo; per verificare la regola, esercizi illustrati e sfida finale.</p>
+          <div class="pedagogy-note">
+            <strong>Idea pedagogica:</strong> Trasforma il dubbio ortografico in un ragionamento sul significato e sul tempo verbale invece della memorizzazione meccanica.
+          </div>
+        </div>
+        <div class="tool-actions">
+          <span class="status-pill live">&#9679; Pronta all'uso</span>
+          <a href="app/italiano_uso_della_h_terza.html" class="btn btn-primary btn-sm">Apri lo strumento &rarr;</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">&#10022;</div>
+
+    <section class="invite-box" id="in-arrivo">
+      <span class="section-label">Cantiere aperto</span>
+      <h2>Come funzionano le app di questa pagina?</h2>
+      <p>Ogni strumento è un singolo file HTML autonomo salvato nella cartella <code>/app/</code> del sito: puoi usarlo direttamente online oppure scaricarlo sul computer della classe per farlo girare anche senza connessione internet.</p>
+      <div class="cta-group">
+        <a href="rete.html" class="btn btn-primary">Proponi o richiedi uno strumento</a>
+        <a href="index.html" class="btn btn-secondary">Torna al Manifesto</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>classesenzaporta.it</strong> &mdash; Officina pedagogica aperta di scuola primaria e formazione docenti.</p>
+    <p class="footer-sub">Costruito artigianalmente senza piattaforme chiuse &bull; Liberamente utilizzabile in classe.</p>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-tag');
+    const toolCards = document.querySelectorAll('.tool-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        toolCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
